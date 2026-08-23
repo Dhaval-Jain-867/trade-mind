@@ -758,3 +758,13 @@ async def get_report_summary():
 async def get_logs():
     """Return the last 100 lines from the log file."""
     return get_recent_logs(100)
+
+
+@app.get("/copilot/analyze")
+async def analyze_with_copilot(symbol: str):
+    """Ask the AI Copilot for a trade suggestion."""
+    from app.core.ai_copilot import generate_ai_analysis
+    result = generate_ai_analysis(symbol.upper())
+    if "error" in result:
+        raise HTTPException(status_code=400, detail=result["error"])
+    return result

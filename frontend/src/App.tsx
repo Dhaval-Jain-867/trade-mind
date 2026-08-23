@@ -10,6 +10,7 @@ import StrategyStatus from "./components/StrategyStatus";
 import EquityCurve from "./components/EquityCurve";
 import CandlestickChart from "./components/CandlestickChart";
 import ManualTrade from "./components/ManualTrade";
+import AICopilot from "./components/AICopilot";
 import EventLog from "./components/EventLog";
 import OrderTape from "./components/OrderTape";
 import AnalyticsCard from "./components/AnalyticsCard";
@@ -190,7 +191,10 @@ export default function App() {
 
         {/* Manual Trade + Event Log */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 mb-4">
-          <ManualTrade prices={prices} />
+          <div className="flex flex-col gap-4">
+            <ManualTrade prices={prices} />
+            <AICopilot prices={prices} />
+          </div>
           <div className="lg:col-span-2">
             <EventLog events={events} />
           </div>
@@ -214,7 +218,7 @@ export default function App() {
       </main>
 
       <footer className="text-center py-4 text-xs text-gray-600">
-        AlgoTradeX Paper Trading • No real money involved • Demo only
+        TradeMind AI Trading Platform • No real money involved • Demo only
       </footer>
 
       {/* Fixed overlays */}
